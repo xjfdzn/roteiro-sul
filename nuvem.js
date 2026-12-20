@@ -83,7 +83,7 @@
   };
 
   // ---- previsão ao vivo (16 dias)
-  const cond = (c) => c <= 1 ? "sol" : c === 2 ? "parcial" : c <= 48 ? "nublado" : c >= 95 ? "temporal" : "chuva";
+  const cond = (c) => c <= 1 ? "sol" : c === 2 ? "parcial" : c <= 48 ? "nublado" : c >= 95 ? "temporal" : c >= 80 && c <= 82 ? "pancadas" : "chuva";
   async function clima() {
     const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-26.9906&longitude=-48.6348&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=16");
     if (!r.ok) throw new Error("clima");
