@@ -99,7 +99,7 @@
   const status = (t) => { el("rede").textContent = t; el("rede").hidden = !t; };
   function pedeCodigo(msg) {
     el("emsg").textContent = msg; el("entrar").hidden = false;
-    document.querySelectorAll("body>header,body>section:not(#entrar),body>main").forEach((x) => (x.inert = true));
+    document.querySelectorAll("body>header,body>div,body>nav,body>main").forEach((x) => (x.inert = true));
   }
   el("eform").onsubmit = (e) => {
     e.preventDefault();
